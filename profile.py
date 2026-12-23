@@ -36,7 +36,7 @@ def metrics():
     for repo in repos:
         for edge in repo['languages']['edges']:
             name = edge['node']['name']
-            languages['Python' if name == 'Jupyter Notebook' else name] += edge['size']
+            languages[name] += edge['size']
     stats = [('Public repositories', user['repositories']['totalCount']),
              ('Stars earned', sum(r['stargazerCount'] for r in repos)),
              ('Forks received', sum(r['forkCount'] for r in repos)),

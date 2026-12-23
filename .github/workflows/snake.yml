@@ -27,7 +27,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Publish only the two animations
+      - name: Build stats and label the animated calendar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/profile.py?ref=$GITHUB_SHA" --jq .content | base64 -d > profile.py
+          python3 profile.py
+
+      - name: Publish the profile SVGs
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -42,9 +49,9 @@ jobs:
             git fetch --depth=1 origin snake-output
             git checkout -B snake-output FETCH_HEAD
           fi
-          cp ../dist/snake.svg ../dist/snake-dark.svg .
-          git add snake.svg snake-dark.svg
+          cp ../dist/{snake,stats}{,-dark}.svg .
+          git add snake.svg snake-dark.svg stats.svg stats-dark.svg
           if ! git diff --cached --quiet; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh contribution snake'
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh stats and contribution snake'
             git push origin HEAD:snake-output
           fi

@@ -45,6 +45,6 @@ Regression · Classification · Feature Engineering · Model Evaluation
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/overview-cards-dark.svg?labels=github">
-  <img width="100%" alt="GitHub stats and most used languages by code size" src="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/overview-cards.svg?labels=github">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/overview-cards-dark.svg?labels=python-notebooks">
+  <img width="100%" alt="GitHub stats and most used languages by code size. Python includes notebook files." src="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/overview-cards.svg?labels=python-notebooks">
 </picture>

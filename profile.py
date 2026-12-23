@@ -36,7 +36,7 @@ def metrics():
     for repo in repos:
         for edge in repo['languages']['edges']:
             name = edge['node']['name']
-            languages[name] += edge['size']
+            languages['Python' if name == 'Jupyter Notebook' else name] += edge['size']
     stats = [('Public repositories', user['repositories']['totalCount']),
              ('Stars earned', sum(r['stargazerCount'] for r in repos)),
              ('Forks received', sum(r['forkCount'] for r in repos)),
@@ -54,7 +54,7 @@ def rect(x,y,w,h,fill,r=4):
 
 
 def panels(stats, langs):
-    result = ['<svg xmlns="http://www.w3.org/2000/svg" width="930" height="212" viewBox="0 0 930 212" font-family="Segoe UI,Arial,sans-serif">',
+    result = ['<svg xmlns="http://www.w3.org/2000/svg" width="930" height="238" viewBox="0 0 930 238" font-family="Segoe UI,Arial,sans-serif">',
               '<title>GitHub stats and most used languages</title>']
     for x, title in [(1, 'GitHub Stats'), (473, 'Most Used Languages')]:
         result.append(f'<rect x="{x}" y="1" width="456" height="210" fill="{colors["bg"]}" stroke="{colors["line"]}" rx="13"/>')
@@ -72,6 +72,7 @@ def panels(stats, langs):
         result.extend([rect(x,54,width,9,palette[i],0),rect(493,y-10,10,10,palette[i],5),
                        text(512,y,name,15,'main'),text(909,y,f'{100*n/total:.1f}%',15,'muted',500,'end')])
         x += width
+    result.append(text(909,230,'Python includes notebook files',13,'muted',400,'end'))
     return ''.join(result)+'</svg>'
 
 

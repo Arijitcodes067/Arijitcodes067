@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/snake.yml']
+    paths: ['.github/workflows/snake.yml', 'profile.py']
 
 permissions:
   contents: write
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Build stats, streaks and languages
+      - name: Build stats, yearly activity and languages
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

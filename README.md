@@ -50,6 +50,6 @@ I build data pipelines and machine learning applications. I’m especially inter
 ## Contributions
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/main/snake-dark.svg">
-  <img width="100%" alt="A purple snake eating the green squares on my GitHub contribution calendar" src="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/main/snake.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/snake-dark.svg">
+  <img width="100%" alt="A purple snake eating the green squares on my GitHub contribution calendar" src="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/snake.svg">
 </picture>

@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Build stats, yearly activity and languages
+      - name: Build GitHub stats and language breakdown
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -39,8 +39,9 @@ jobs:
             git fetch --depth=1 origin snake-output
             git checkout -B snake-output FETCH_HEAD
           fi
-          cp ../dist/profile-stats{,-dark}.svg .
-          git add profile-stats.svg profile-stats-dark.svg
+          cp ../dist/profile-stats.svg overview-cards.svg
+          cp ../dist/profile-stats-dark.svg overview-cards-dark.svg
+          git add overview-cards.svg overview-cards-dark.svg
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh GitHub profile stats'
             git push origin HEAD:snake-output

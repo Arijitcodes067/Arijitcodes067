@@ -1,4 +1,4 @@
-name: Contribution snake
+name: GitHub profile stats
 on:
   schedule:
     - cron: '17 2 * * *'
@@ -10,24 +10,14 @@ on:
 permissions:
   contents: write
 
-concurrency: contribution-snake
+concurrency: profile-stats
 
 jobs:
-  animate:
+  stats:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Draw contribution activity
-        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake.svg
-            dist/snake-dark.svg?palette=github-dark
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build stats and label the animated calendar
+      - name: Build stats, streaks and languages
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -39,8 +29,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -eu
-          test -s dist/snake.svg
-          test -s dist/snake-dark.svg
+          test -s dist/profile-stats.svg
+          test -s dist/profile-stats-dark.svg
           gh auth setup-git
           git init -b snake-output published
           cd published
@@ -49,9 +39,9 @@ jobs:
             git fetch --depth=1 origin snake-output
             git checkout -B snake-output FETCH_HEAD
           fi
-          cp ../dist/{snake,stats}{,-dark}.svg .
-          git add snake.svg snake-dark.svg stats.svg stats-dark.svg
+          cp ../dist/profile-stats{,-dark}.svg .
+          git add profile-stats.svg profile-stats-dark.svg
           if ! git diff --cached --quiet; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh stats and contribution snake'
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh GitHub profile stats'
             git push origin HEAD:snake-output
           fi

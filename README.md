@@ -48,6 +48,6 @@ I build data pipelines and machine learning applications. I’m especially inter
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/profile-stats-dark.svg?v=4">
-  <img width="100%" alt="GitHub stats and most used languages by code size" src="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/profile-stats.svg?v=4">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/overview-cards-dark.svg">
+  <img width="100%" alt="GitHub stats and most used languages by code size" src="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/overview-cards.svg">
 </picture>

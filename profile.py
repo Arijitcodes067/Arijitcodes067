@@ -1,4 +1,5 @@
 """Build public GitHub activity panels for the profile README."""
+import calendar
 import json
 import os
 import subprocess
@@ -13,8 +14,7 @@ query($login:String!, $endCursor:String) {
     followers { totalCount }
     contributionsCollection {
       contributionCalendar {
-        totalContributions
-        weeks { firstDay contributionDays { date contributionCount } }
+        weeks { contributionDays { date contributionCount } }
       }
     }
     repositories(first:50,after:$endCursor,ownerAffiliations:[OWNER],privacy:PUBLIC) {
@@ -50,10 +50,13 @@ def metrics():
     return user['contributionsCollection']['contributionCalendar'], stats, languages
 
 
-def activity(weeks):
-    dates = {d['date'] for w in weeks for d in w['contributionDays']
-             if d['contributionCount'] > 0}
-    return len(dates), len({date[:7] for date in dates})
+def monthly_activity(weeks):
+    totals = Counter()
+    for week in weeks:
+        for day in week['contributionDays']:
+            totals[day['date'][:7]] += day['contributionCount']
+    return [(calendar.month_abbr[int(key[-2:])], totals[key])
+            for key in sorted(totals)[-6:]]
 
 
 def text(x, y, value, size=15, color='muted', weight=400, anchor='start'):
@@ -66,20 +69,24 @@ def rect(x,y,w,h,fill,r=4):
 
 
 def panels(cal, stats, langs):
-    days, months = activity(cal['weeks'])
+    months = monthly_activity(cal['weeks'])
     result = ['<svg xmlns="http://www.w3.org/2000/svg" width="930" height="212" viewBox="0 0 930 212" font-family="Segoe UI,Arial,sans-serif">',
-              '<title>GitHub stats, year in review and most used languages</title>']
-    for x, title in zip((1,309,617), ('GitHub Stats','Year in Review','Most Used Languages')):
+              '<title>GitHub stats, monthly contributions and most used languages</title>']
+    for x, title in zip((1,309,617), ('GitHub Stats','Monthly Contributions','Most Used Languages')):
         result.append(f'<rect x="{x}" y="1" width="{296 if x!=617 else 312}" height="210" fill="{colors["bg"]}" stroke="{colors["line"]}" rx="13"/>')
         result.append(text(x+20,35,title,19,'main',700))
     for i,(label,number) in enumerate(stats):
         y = 75+35*i
         result.extend([text(21,y,label,16),text(275,y,f'{number:,}',18,'main',600,'end')])
-    result.extend([text(329,86,f'{cal["totalContributions"]:,}',38,'accent',700),
-                   text(329,110,'Contributions in the last year',15),
-                   rect(329,126,254,1,colors['line']),
-                   text(329,155,'Active days'),text(583,155,days,16,'main',600,'end'),
-                   text(329,187,'Active months'),text(583,187,months,16,'main',600,'end')])
+    peak = max([1] + [n for _, n in months])
+    result.append(rect(329,162,256,1,colors['line']))
+    for i,(month,count) in enumerate(months):
+        center = 349 + 43*i
+        height = 80 * count / peak
+        if count:
+            result.append(rect(center-12,162-height,24,height,colors['accent'],3))
+        result.append(text(center,154-height,f'{count:,}',13,'main',600,'middle'))
+        result.append(text(center,187,month,13,'muted',400,'middle'))
     palette = ['#8b78f6','#28b795','#5198ec','#edaa46','#ef7386']
     total = sum(langs.values()) or 1
     x = 637

@@ -50,17 +50,10 @@ def metrics():
     return user['contributionsCollection']['contributionCalendar'], stats, languages
 
 
-def streak(weeks):
-    counts = [day['contributionCount'] for w in weeks for day in w['contributionDays']]
-    current = longest = active = 0
-    for i, count in enumerate(counts):
-        if count:
-            current += 1
-            active += 1
-            longest = max(longest, current)
-        elif i < len(counts)-1:  # today is still open
-            current = 0
-    return current, longest, active
+def activity(weeks):
+    dates = {d['date'] for w in weeks for d in w['contributionDays']
+             if d['contributionCount'] > 0}
+    return len(dates), len({date[:7] for date in dates})
 
 
 def text(x, y, value, size=15, color='muted', weight=400, anchor='start'):
@@ -73,21 +66,20 @@ def rect(x,y,w,h,fill,r=4):
 
 
 def panels(cal, stats, langs):
-    current, longest, active = streak(cal['weeks'])
-    result = ['<svg xmlns="http://www.w3.org/2000/svg" width="930" height="236" viewBox="0 0 930 236" font-family="Segoe UI,Arial,sans-serif">',
-              '<title>GitHub stats, contribution streak and most used languages</title>']
-    for x, title in zip((1,309,617), ('GitHub Stats','Contribution Streak','Most Used Languages')):
+    days, months = activity(cal['weeks'])
+    result = ['<svg xmlns="http://www.w3.org/2000/svg" width="930" height="212" viewBox="0 0 930 212" font-family="Segoe UI,Arial,sans-serif">',
+              '<title>GitHub stats, year in review and most used languages</title>']
+    for x, title in zip((1,309,617), ('GitHub Stats','Year in Review','Most Used Languages')):
         result.append(f'<rect x="{x}" y="1" width="{296 if x!=617 else 312}" height="210" fill="{colors["bg"]}" stroke="{colors["line"]}" rx="13"/>')
         result.append(text(x+20,35,title,19,'main',700))
     for i,(label,number) in enumerate(stats):
         y = 75+35*i
         result.extend([text(21,y,label,16),text(275,y,f'{number:,}',18,'main',600,'end')])
-    result.extend([text(329,86,current,40,'accent',700),
-                   text(329+len(str(current))*24,85,'day' if current==1 else 'days',16,'accent',600),
-                   text(329,110,'Current streak',14),text(583,110,'Last 12 months',13,'muted',400,'end'),
+    result.extend([text(329,86,f'{cal["totalContributions"]:,}',38,'accent',700),
+                   text(329,110,'Contributions in the last year',15),
                    rect(329,126,254,1,colors['line']),
-                   text(329,155,'Longest streak'),text(583,155,f'{longest} day'+('s' if longest!=1 else ''),16,'main',600,'end'),
-                   text(329,187,'Active days'),text(583,187,active,16,'main',600,'end')])
+                   text(329,155,'Active days'),text(583,155,days,16,'main',600,'end'),
+                   text(329,187,'Active months'),text(583,187,months,16,'main',600,'end')])
     palette = ['#8b78f6','#28b795','#5198ec','#edaa46','#ef7386']
     total = sum(langs.values()) or 1
     x = 637
@@ -98,7 +90,6 @@ def panels(cal, stats, langs):
         result.extend([rect(x,54,width,9,palette[i],0),rect(637,y-10,10,10,palette[i],5),
                        text(656,y,name,14,'main'),text(909,y,f'{100*n/total:.1f}%',14,'muted',500,'end')])
         x += width
-    result.append(text(928,230,'Python includes notebook files',12,'muted',400,'end'))
     return ''.join(result)+'</svg>'
 
 

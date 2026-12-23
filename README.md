@@ -47,9 +47,16 @@ I build data pipelines and machine learning applications. I’m especially inter
 ![Git](https://img.shields.io/badge/Git-C73F24?style=flat-square&logo=git&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/stats-dark.svg">
+  <img width="100%" alt="GitHub stats, contribution streak and most used languages by code size" src="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/stats.svg">
+</picture>
+
 ## Contributions
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/snake-dark.svg">
-  <img width="100%" alt="A purple snake eating the green squares on my GitHub contribution calendar" src="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/snake.svg">
+  <img width="100%" alt="Contribution graph with month and weekday labels and a snake moving across the past year of activity" src="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/snake-output/snake.svg">
 </picture>
+
+[Learn how GitHub counts contributions](https://docs.github.com/articles/why-are-my-contributions-not-showing-up-on-my-profile) · [Skip to contributions year list](https://github.com/Arijitcodes067#year-link-2026)

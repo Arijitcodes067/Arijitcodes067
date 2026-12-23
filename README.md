@@ -46,3 +46,10 @@ I build data pipelines and machine learning applications. I’m especially inter
 ![Streamlit](https://img.shields.io/badge/Streamlit-B72742?style=flat-square&logo=streamlit&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-C73F24?style=flat-square&logo=git&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square)
+
+## Contributions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/main/snake-dark.svg">
+  <img width="100%" alt="A purple snake eating the green squares on my GitHub contribution calendar" src="https://raw.githubusercontent.com/Arijitcodes067/Arijitcodes067/main/snake.svg">
+</picture>
